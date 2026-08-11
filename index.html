@@ -169,12 +169,13 @@
           </label>
 
           <button type="submit" class="submit-lever" data-i18n="form.submit">SUBMIT REQUEST</button>
+          <span class="field-error" id="submit-error" role="alert" hidden data-i18n="errors.submitFailed">Couldn't submit your request. Please check your connection and try again.</span>
         </form>
 
         <div class="panel-success" id="panel-success" role="status" tabindex="-1" hidden>
           <svg class="led led-normal led-big" id="success-led" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
           <h2 id="success-heading" data-i18n="success.heading">REQUEST LOGGED</h2>
-          <p id="success-body">Thanks — we've logged your request (ref. FH-0000). Our team will reach out shortly.</p>
+          <p id="success-body">Thanks — we've logged your request. Our team will reach out shortly.</p>
           <button type="button" class="ghost-btn" id="reset-form" data-i18n="success.reset">Submit another request</button>
         </div>
       </div>

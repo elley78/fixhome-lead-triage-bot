@@ -30,10 +30,11 @@
       "form.requiredNote": "* All fields are required, except Emergency.",
       "errors.requiredField": "This field is required.",
       "errors.requiredService": "Pick one to continue.",
+      "errors.submitFailed": "Couldn't submit your request. Please check your connection and try again, or call us directly.",
       "success.heading": "REQUEST LOGGED",
       "success.headingUrgent": "URGENT REQUEST LOGGED",
-      "success.body": "Thanks — we've logged your request (ref. {ref}). Our team will reach out shortly.",
-      "success.bodyUrgent": "Thanks — your request has been logged as urgent (ref. {ref}). We'll be in touch as soon as possible.",
+      "success.body": "Thanks — we've logged your request. Our team will reach out shortly.",
+      "success.bodyUrgent": "Thanks — your request has been logged as urgent. We'll be in touch as soon as possible.",
       "success.reset": "Submit another request",
       "how.heading": "How a request finds its master",
       "how.step1Label": "REPORT",
@@ -84,10 +85,11 @@
       "form.requiredNote": "* Все поля обязательны, кроме отметки «Срочно».",
       "errors.requiredField": "Обязательное поле.",
       "errors.requiredService": "Выберите один вариант.",
+      "errors.submitFailed": "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз, либо позвоните нам напрямую.",
       "success.heading": "ЗАЯВКА ПРИНЯТА",
       "success.headingUrgent": "СРОЧНАЯ ЗАЯВКА ПРИНЯТА",
-      "success.body": "Спасибо — заявка зарегистрирована (№ {ref}). Мы свяжемся с вами в ближайшее время.",
-      "success.bodyUrgent": "Спасибо — заявка зарегистрирована как срочная (№ {ref}). Свяжемся с вами как можно скорее.",
+      "success.body": "Спасибо — заявка зарегистрирована. Мы свяжемся с вами в ближайшее время.",
+      "success.bodyUrgent": "Спасибо — заявка зарегистрирована как срочная. Свяжемся с вами как можно скорее.",
       "success.reset": "Оформить ещё одну заявку",
       "how.heading": "Как заявка находит своего мастера",
       "how.step1Label": "ЗАЯВКА",
@@ -193,6 +195,15 @@
     return { valid: !firstInvalid, firstInvalid };
   }
 
+  // FastAPI backend, started separately (uvicorn main:app --reload — default
+  // port 8000). CORS on the backend is wide open (allow_origins=["*"]), so a
+  // cross-origin fetch from the static landing page is expected.
+  const API_BASE_URL = "http://localhost:8000";
+
+  function serviceValueToServiceType(value) {
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+
   function initForm() {
     const form = document.getElementById("lead-form");
     const panelSuccess = document.getElementById("panel-success");
@@ -201,29 +212,60 @@
     const successLed = document.getElementById("success-led");
     const resetBtn = document.getElementById("reset-form");
     const urgencyToggle = document.getElementById("urgency-toggle");
+    const submitBtn = form.querySelector(".submit-lever");
+    const submitError = document.getElementById("submit-error");
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      // Stub only: no backend exists yet in this phase. Wiring to the
-      // real intake endpoint happens in a later phase, in another branch.
       const { valid, firstInvalid } = validateForm(form);
       if (!valid) {
         firstInvalid.focus();
         return;
       }
 
-      const urgent = urgencyToggle.checked;
-      const ref = "FH-" + Math.floor(1000 + Math.random() * 9000);
-      const dict = translations[currentLang];
+      submitError.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
 
-      successHeading.textContent = urgent ? dict["success.headingUrgent"] : dict["success.heading"];
-      successBody.textContent = (urgent ? dict["success.bodyUrgent"] : dict["success.body"]).replace("{ref}", ref);
-      successLed.classList.toggle("led-normal", !urgent);
-      successLed.classList.toggle("led-alert", urgent);
+      const serviceValue = form.querySelector('input[name="service"]:checked').value;
+      const payload = {
+        name: form.elements.name.value.trim(),
+        contact: form.elements.contact.value.trim(),
+        service_type: serviceValueToServiceType(serviceValue),
+        description: form.elements.description.value.trim(),
+        urgency_hint: urgencyToggle.checked ? "Emergency" : "Standard",
+      };
 
-      form.hidden = true;
-      panelSuccess.hidden = false;
-      panelSuccess.focus();
+      try {
+        const response = await fetch(`${API_BASE_URL}/submit-lead`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) throw new Error(`Backend responded with ${response.status}`);
+
+        const result = await response.json();
+        // The backend classifies urgency from the full description via
+        // Claude — it's authoritative, not the client-side checkbox hint.
+        const urgent = result.urgency === "Emergency";
+        const dict = translations[currentLang];
+
+        successHeading.textContent = urgent ? dict["success.headingUrgent"] : dict["success.heading"];
+        successBody.textContent = urgent ? dict["success.bodyUrgent"] : dict["success.body"];
+        successLed.classList.toggle("led-normal", !urgent);
+        successLed.classList.toggle("led-alert", urgent);
+
+        form.hidden = true;
+        panelSuccess.hidden = false;
+        panelSuccess.focus();
+      } catch (error) {
+        console.error("Не удалось отправить заявку:", error);
+        submitError.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
+      }
     });
 
     resetBtn.addEventListener("click", () => {
