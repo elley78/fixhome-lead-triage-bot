@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixHome Warszawa — Report a repair</title>
+<meta name="description" content="FixHome Warszawa — plumbing, electrical, renovation and painting in Warsaw. Report a problem, emergencies get routed instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@500;700&family=Big+Shoulders:wght@600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon sprite: hand-drawn line icons, single stroke weight, color inherits via currentColor -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-plumbing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4v6a4 4 0 0 0 4 4h2v6"/>
+    <path d="M10 20h4"/>
+    <path d="M18 4l2 2-2 2"/>
+    <path d="M20 6h-6a4 4 0 0 0-4 4v0"/>
+  </symbol>
+  <symbol id="icon-electrical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+  </symbol>
+  <symbol id="icon-renovation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 6.5 18 3l3 3-3.5 3.5"/>
+    <path d="M13 8 4 17v3h3l9-9"/>
+    <path d="M16 5l3 3"/>
+  </symbol>
+  <symbol id="icon-painting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="8" height="6" rx="1"/>
+    <path d="M7 10v3"/>
+    <path d="M4.5 13h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/>
+    <path d="M13 8h7"/>
+  </symbol>
+  <symbol id="icon-other" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 8v4l3 2"/>
+  </symbol>
+  <symbol id="icon-bolt-led" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="12" cy="12" r="5"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="brand">FixHome <span class="brand-accent">Warszawa</span></span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+      <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO = the functional panel itself, not a decorative banner -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 data-i18n="hero.h1">Flip the right switch. We'll take it from there.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Tell us what's broken — plumbing, electrical, or anything in between. Emergencies get routed the second you submit; everything else gets scheduled calmly.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-plate">
+          <span class="plate-text" data-i18n="panel.nameplate">FIXHOME WARSZAWA — SERVICE PANEL</span>
+        </div>
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <form id="lead-form" class="panel-form" novalidate>
+
+          <p class="required-note" data-i18n="form.requiredNote">* All fields are required, except Emergency.</p>
+
+          <fieldset class="circuit-group">
+            <legend data-i18n="form.circuitLegend">CIRCUIT — What needs fixing?</legend>
+            <div class="switch-grid">
+
+              <label class="switch-row">
+                <input type="radio" name="service" value="plumbing" required aria-describedby="service-error">
+                <span class="switch"><span class="switch-thumb"></span></span>
+                <svg class="row-icon" aria-hidden="true"><use href="#icon-plumbing"></use></svg>
+                <span class="row-label" data-i18n="service.plumbing">PLUMBING</span>
+                <svg class="led led-normal" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+              </label>
+
+              <label class="switch-row">
+                <input type="radio" name="service" value="electrical" required aria-describedby="service-error">
+                <span class="switch"><span class="switch-thumb"></span></span>
+                <svg class="row-icon" aria-hidden="true"><use href="#icon-electrical"></use></svg>
+                <span class="row-label" data-i18n="service.electrical">ELECTRICAL</span>
+                <svg class="led led-normal" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+              </label>
+
+              <label class="switch-row">
+                <input type="radio" name="service" value="renovation" required aria-describedby="service-error">
+                <span class="switch"><span class="switch-thumb"></span></span>
+                <svg class="row-icon" aria-hidden="true"><use href="#icon-renovation"></use></svg>
+                <span class="row-label" data-i18n="service.renovation">RENOVATION</span>
+                <svg class="led led-normal" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+              </label>
+
+              <label class="switch-row">
+                <input type="radio" name="service" value="painting" required aria-describedby="service-error">
+                <span class="switch"><span class="switch-thumb"></span></span>
+                <svg class="row-icon" aria-hidden="true"><use href="#icon-painting"></use></svg>
+                <span class="row-label" data-i18n="service.painting">PAINTING</span>
+                <svg class="led led-normal" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+              </label>
+
+              <label class="switch-row">
+                <input type="radio" name="service" value="other" required aria-describedby="service-error">
+                <span class="switch"><span class="switch-thumb"></span></span>
+                <svg class="row-icon" aria-hidden="true"><use href="#icon-other"></use></svg>
+                <span class="row-label" data-i18n="service.other">OTHER</span>
+                <svg class="led led-normal" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+              </label>
+
+            </div>
+            <span class="field-error" id="service-error" role="alert" hidden data-i18n="errors.requiredService">Pick one to continue.</span>
+          </fieldset>
+
+          <div class="readout-group">
+            <label class="readout">
+              <span class="readout-label" data-i18n="form.nameLabel">NAME</span>
+              <input type="text" name="name" autocomplete="name" required aria-describedby="name-error" data-i18n-placeholder="form.namePlaceholder" placeholder="Jan Kowalski">
+              <span class="field-error" id="name-error" role="alert" hidden data-i18n="errors.requiredField">This field is required.</span>
+            </label>
+            <label class="readout">
+              <span class="readout-label" data-i18n="form.contactLabel">CONTACT</span>
+              <input type="text" name="contact" autocomplete="tel" required aria-describedby="contact-error" data-i18n-placeholder="form.contactPlaceholder" placeholder="Phone or Telegram @username">
+              <span class="field-error" id="contact-error" role="alert" hidden data-i18n="errors.requiredField">This field is required.</span>
+            </label>
+            <label class="readout readout-wide">
+              <span class="readout-label" data-i18n="form.descLabel">WHAT'S GOING ON</span>
+              <textarea name="description" rows="3" required aria-describedby="description-error" data-i18n-placeholder="form.descPlaceholder" placeholder="A pipe burst under the kitchen sink and water's spreading..."></textarea>
+              <span class="field-error" id="description-error" role="alert" hidden data-i18n="errors.requiredField">This field is required.</span>
+            </label>
+          </div>
+
+          <label class="emergency-row" id="emergency-row" data-urgent="false">
+            <div class="emergency-text">
+              <span class="row-label" data-i18n="form.emergencyLabel">EMERGENCY — can't wait</span>
+              <span class="emergency-helper" data-i18n="form.emergencyHelper">Flip this only if it's urgent: flooding, no power, gas smell. We'll notify a master immediately.</span>
+            </div>
+            <div class="emergency-control">
+              <span class="state-label state-off is-active" data-i18n="form.stateStandard">STANDARD</span>
+              <input type="checkbox" name="urgency" id="urgency-toggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="state-label state-on" data-i18n="form.stateUrgent">URGENT</span>
+              <svg class="led led-urgent" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+            </div>
+          </label>
+
+          <button type="submit" class="submit-lever" data-i18n="form.submit">SUBMIT REQUEST</button>
+        </form>
+
+        <div class="panel-success" id="panel-success" role="status" tabindex="-1" hidden>
+          <svg class="led led-normal led-big" id="success-led" aria-hidden="true"><use href="#icon-bolt-led"></use></svg>
+          <h2 id="success-heading" data-i18n="success.heading">REQUEST LOGGED</h2>
+          <p id="success-body">Thanks — we've logged your request (ref. FH-0000). Our team will reach out shortly.</p>
+          <button type="button" class="ghost-btn" id="reset-form" data-i18n="success.reset">Submit another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: a circuit trace connecting three nodes, not an icon-card grid -->
+  <section class="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <h2 id="how-heading" data-i18n="how.heading">How a request finds its master</h2>
+      <ol class="trace">
+        <li class="trace-node">
+          <span class="trace-index" aria-hidden="true">1</span>
+          <span class="trace-label" data-i18n="how.step1Label">REPORT</span>
+          <p data-i18n="how.step1Text">Send us the problem — through this form or our Telegram bot. Takes under a minute.</p>
+        </li>
+        <li class="trace-node">
+          <span class="trace-index" aria-hidden="true">2</span>
+          <span class="trace-label" data-i18n="how.step2Label">TRIAGE</span>
+          <p data-i18n="how.step2Text">Our system reads the description and flags it emergency or standard in seconds.</p>
+        </li>
+        <li class="trace-node">
+          <span class="trace-index" aria-hidden="true">3</span>
+          <span class="trace-label" data-i18n="how.step3Label">DISPATCH</span>
+          <p data-i18n="how.step3Text">Emergencies ping the on-call master right away. Standard jobs get scheduled without the noise.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SERVICES: engraved plate tags, not icon cards -->
+  <section class="services" aria-labelledby="services-heading">
+    <div class="wrap">
+      <h2 id="services-heading" data-i18n="services.heading">What we fix</h2>
+      <p class="services-sub" data-i18n="services.sub">Flat call-out rates, Warsaw-wide. Final price depends on the job.</p>
+
+      <ul class="plate-list">
+        <li class="plate-row">
+          <svg class="row-icon" aria-hidden="true"><use href="#icon-plumbing"></use></svg>
+          <span class="plate-name" data-i18n="service.plumbing">PLUMBING</span>
+          <span class="plate-price" data-i18n="services.plumbingPrice">from 120 zł</span>
+          <span class="plate-desc" data-i18n="services.plumbingDesc">Leaks, clogs, burst pipes, installations.</span>
+        </li>
+        <li class="plate-row">
+          <svg class="row-icon" aria-hidden="true"><use href="#icon-electrical"></use></svg>
+          <span class="plate-name" data-i18n="service.electrical">ELECTRICAL</span>
+          <span class="plate-price" data-i18n="services.electricalPrice">from 100 zł</span>
+          <span class="plate-desc" data-i18n="services.electricalDesc">Wiring faults, outlets, breaker panels, lighting.</span>
+        </li>
+        <li class="plate-row">
+          <svg class="row-icon" aria-hidden="true"><use href="#icon-renovation"></use></svg>
+          <span class="plate-name" data-i18n="service.renovation">RENOVATION</span>
+          <span class="plate-price" data-i18n="services.renovationPrice">from 200 zł</span>
+          <span class="plate-desc" data-i18n="services.renovationDesc">Small repairs to full room refreshes.</span>
+        </li>
+        <li class="plate-row">
+          <svg class="row-icon" aria-hidden="true"><use href="#icon-painting"></use></svg>
+          <span class="plate-name" data-i18n="service.painting">PAINTING</span>
+          <span class="plate-price" data-i18n="services.paintingPrice">from 90 zł/m²</span>
+          <span class="plate-desc" data-i18n="services.paintingDesc">Interior walls, ceilings, trim.</span>
+        </li>
+        <li class="plate-row">
+          <svg class="row-icon" aria-hidden="true"><use href="#icon-other"></use></svg>
+          <span class="plate-name" data-i18n="service.other">OTHER</span>
+          <span class="plate-price" data-i18n="services.otherPrice">quote on request</span>
+          <span class="plate-desc" data-i18n="services.otherDesc">Anything else around the house.</span>
+        </li>
+      </ul>
+      <p class="price-note" data-i18n="services.priceNote">Final price confirmed after a quick assessment.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-contact">
+      <span data-i18n="footer.callLabel">Call us:</span> <a href="tel:+48220000000">+48 22 000 00 00</a>
+      <span class="footer-sep">·</span>
+      <span data-i18n="footer.telegramLabel">Telegram:</span> <a href="https://t.me/fixhome_warszawa_bot">@fixhome_warszawa_bot</a>
+    </div>
+    <p class="footer-legal" data-i18n="footer.copyright">© 2026 FixHome Warszawa.</p>
+    <p class="footer-credit" data-i18n="footer.credit">Portfolio demo project — FixHome Warszawa is a fictional company.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
