@@ -67,6 +67,19 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 
+#mesh-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mesh-bg { display: none; }
+}
+
 a { color: var(--ink); }
 a:hover { color: var(--led-green); }
 

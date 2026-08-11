@@ -36,6 +36,7 @@ Unlike calling around or messaging a WhatsApp group and hoping someone notices, 
 - Must support two languages, Russian and English, via a client-side toggle (no build step, no i18n library) — all page text must switch together, no mixed-language state. Default language on load is undecided; left to be resolved as a UX decision.
 - Deliberately excluded from this project (per `CLAUDE.md`): no daily digest/cron, no auth/multi-user access, no email channel.
 - No real backend integration in this phase — do not make the stub submit handler silently imply a request was actually sent anywhere.
+- `mesh-background.js` is a vendored, hand-ported (React/TSX → vanilla JS) WebGL background shader originally exported from a 21st.dev "Static Mesh Gradient" (Paper Shaders, Apache-2.0 — attribution comment kept at the top of the file). Recolored to the site's own palette (steel/charcoal + muted `--led-green`, no red, no cream). Static by default (`timeScale: 0`, `cursorEnabled: false` — renders once, doesn't animate or track the pointer), owner-approved on 2026-08-11 to try even though it's a different visual register (soft/organic) than the rest of the flat/graphic panel world; still an open question whether it stays.
 
 ## Brand Commitments
 

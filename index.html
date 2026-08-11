@@ -15,6 +15,12 @@
 </head>
 <body>
 
+<!-- Static mesh-gradient background, recolored to the site palette. Sits
+     behind everything; shows through wherever a section has no opaque
+     background of its own (hero, services). Falls back to the flat panel
+     background if WebGL is unavailable. -->
+<canvas id="mesh-bg" aria-hidden="true"></canvas>
+
 <!-- Icon sprite: hand-drawn line icons, single stroke weight, color inherits via currentColor -->
 <svg style="display:none" aria-hidden="true">
   <symbol id="icon-plumbing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -255,6 +261,7 @@
   </div>
 </footer>
 
+<script src="mesh-background.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
