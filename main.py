@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from airtable_client import create_lead
 from lead_classifier import extract_lead
+from notifier import notify_lead
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -42,7 +43,7 @@ def build_raw_text(lead: LeadSubmission) -> str:
 
 
 @app.post("/submit-lead")
-def submit_lead(lead: LeadSubmission):
+async def submit_lead(lead: LeadSubmission):
     raw_text = build_raw_text(lead)
 
     try:
@@ -58,6 +59,11 @@ def submit_lead(lead: LeadSubmission):
         raise HTTPException(status_code=500, detail="Не удалось сохранить заявку")
 
     logger.info("Заявка сохранена: record_id=%s urgency=%s", record_id, classified["urgency"])
+
+    try:
+        await notify_lead(classified, source="Website")
+    except Exception:
+        logger.exception("Заявка сохранена, но не удалось отправить Telegram-уведомление")
 
     return {
         "status": "success",

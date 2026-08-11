@@ -8,6 +8,7 @@ from aiogram.types import ChatMemberUpdated, Message
 from airtable_client import create_lead
 from config import TELEGRAM_BOT_TOKEN
 from lead_classifier import extract_lead
+from notifier import notify_lead
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -40,6 +41,8 @@ async def handle_start(message: Message) -> None:
 
 @dp.message()
 async def handle_lead_message(message: Message) -> None:
+    logger.info("Входящее Telegram-сообщение: chat_id=%s chat_type=%s", message.chat.id, message.chat.type)
+
     if not message.text:
         await message.answer("Пожалуйста, опишите проблему текстом.")
         return
@@ -61,6 +64,11 @@ async def handle_lead_message(message: Message) -> None:
         return
 
     logger.info("Заявка из Telegram сохранена: record_id=%s urgency=%s", record_id, classified["urgency"])
+
+    try:
+        await notify_lead(classified, source="Telegram")
+    except Exception:
+        logger.exception("Заявка сохранена, но не удалось отправить Telegram-уведомление")
 
     if classified["urgency"] == "Emergency":
         await message.answer("Заявка принята как срочная — мастер получит сигнал немедленно.")
