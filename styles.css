@@ -49,11 +49,12 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  html { scroll-behavior: auto; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { color-scheme: dark; }
+html { color-scheme: dark; scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -140,6 +141,7 @@ p { max-width: 62ch; }
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  text-decoration: none;
 }
 
 .brand-icon {
@@ -189,7 +191,7 @@ p { max-width: 62ch; }
 
 /* ---------------- hero / panel ---------------- */
 
-.hero { padding: 3.5rem 0 4.5rem; }
+.hero { padding: 3.5rem 0 4.5rem; scroll-margin-top: 4rem; }
 
 .hero-inner {
   display: grid;
