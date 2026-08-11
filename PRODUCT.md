@@ -39,7 +39,9 @@ Unlike calling around or messaging a WhatsApp group and hoping someone notices, 
 
 ## Brand Commitments
 
-- Name: "FixHome Warszawa" (fictional, invented for this demo). No logo or photography exists yet — use a text wordmark and generic iconography as placeholders; the owner will supply real logo/photos later and they will replace the placeholders then.
+- Name: "FixHome Warszawa" (fictional, invented for this demo).
+- Logo: a real icon mark now exists (AI-generated, owner-approved) — a toggle-switch-on-panel icon matching the site's own circuit-breaker-panel visual world, with a green LED. Source files live in `assets/` (`logo-icon.png` 512px, `apple-touch-icon.png` 180px, `favicon-64.png`/`favicon-32.png`). Used as a small icon next to the live-text "FixHome Warszawa" wordmark (not as a replacement for the text) and as the browser favicon. No separate wordmark image — the text stays live/real webfont for crispness.
+- No real photography exists — the design deliberately has no photo slots (the breaker-panel concept doesn't need them). Undecided whether real photos get added later; if so, that is new-section design work, not a placeholder swap.
 - Service names and prices shown on the page are invented for this draft (owner explicitly approved making these up, since this is a portfolio demo, not a real business) — should read as plausible for a Warsaw repair company, not as verified real pricing.
 
 ## Evidence on Hand
