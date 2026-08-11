@@ -3,7 +3,7 @@ import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
-from aiogram.types import Message
+from aiogram.types import ChatMemberUpdated, Message
 
 from airtable_client import create_lead
 from config import TELEGRAM_BOT_TOKEN
@@ -20,6 +20,14 @@ def build_contact_hint(message: Message) -> str:
     if message.from_user.username:
         return f"@{message.from_user.username}"
     return f"Telegram ID {message.from_user.id} ({message.from_user.full_name})"
+
+
+@dp.my_chat_member()
+async def handle_my_chat_member(update: ChatMemberUpdated) -> None:
+    logger.info(
+        "Статус бота в чате изменён: chat_id=%s chat_type=%s chat_title=%r new_status=%s",
+        update.chat.id, update.chat.type, update.chat.title, update.new_chat_member.status,
+    )
 
 
 @dp.message(CommandStart())
