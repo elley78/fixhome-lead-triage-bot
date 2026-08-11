@@ -38,6 +38,10 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --radius: 10px;
+
+  /* brushed-metal grain — a few percent of noise, breaks up flat dark
+     fields without adding a new visual element */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -53,7 +57,8 @@ html { color-scheme: dark; }
 
 body {
   margin: 0;
-  background: var(--page-bg);
+  background-color: var(--page-bg);
+  background-image: var(--noise);
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
@@ -104,7 +109,8 @@ p { max-width: 62ch; }
 
 .site-header {
   border-bottom: 1px solid var(--bevel-dark);
-  background: var(--page-bg-alt);
+  background-color: var(--page-bg-alt);
+  background-image: var(--noise);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -192,7 +198,8 @@ p { max-width: 62ch; }
 
 .panel {
   position: relative;
-  background:
+  background-image:
+    var(--noise),
     linear-gradient(155deg, var(--panel-bg-raised), var(--panel-bg) 60%);
   border-radius: var(--radius);
   border: 1px solid var(--bevel-dark);
@@ -591,7 +598,11 @@ legend {
 
 /* ---------------- how it works: circuit trace ---------------- */
 
-.how { padding: 4.5rem 0; background: var(--page-bg-alt); }
+.how {
+  padding: 4.5rem 0;
+  background-color: var(--page-bg-alt);
+  background-image: var(--noise);
+}
 
 .how h2 {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
@@ -701,7 +712,8 @@ legend {
 .site-footer {
   border-top: 1px solid var(--bevel-dark);
   padding: 2.5rem 0;
-  background: var(--page-bg-alt);
+  background-color: var(--page-bg-alt);
+  background-image: var(--noise);
 }
 
 .footer-inner { display: flex; flex-direction: column; gap: 0.5rem; }
